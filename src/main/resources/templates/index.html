@@ -1,4 +1,4 @@
-<!doctype html>
+  <!doctype html>
 <html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
@@ -15,7 +15,7 @@
       <a class="nav-item active" href="/" aria-current="page"><span class="nav-icon" aria-hidden="true">⌕</span>网页扫描</a>
       <a class="nav-item disabled" href="#history"><span class="nav-icon" aria-hidden="true">◷</span>扫描记录<span class="soon">即将推出</span></a>
       <a class="nav-item disabled" href="#samples"><span class="nav-icon" aria-hidden="true">▤</span>测试样例</a>
-      <div class="sidebar-bottom"><span class="status-dot"></span><span>本地检测环境<br><small>系统原型 · 扫描引擎待接入</small></span></div>
+      <div class="sidebar-bottom"><span class="status-dot"></span><span>本地检测环境<br><small>Playwright 已接入 · axe-core 待接入</small></span></div>
     </aside>
 
     <main class="main-content">
@@ -27,13 +27,13 @@
       </section>
 
       <section class="scan-card" aria-labelledby="scan-heading">
-        <div class="scan-card-head"><div><div class="section-kicker">新建检测</div><h2 id="scan-heading">输入要检查的网页地址</h2></div><span class="step-badge"><span>01</span> SCAN</span></div>
+        <div class="scan-card-head"><div><div class="section-kicker">新建检测</div><h2 id="scan-heading">打开系统自带的本地测试页</h2></div><span class="step-badge"><span>01</span> SCAN</span></div>
         <form class="scan-form" th:action="@{/scan}" th:object="${scanForm}" method="post">
           <label class="sr-only" for="url">网页地址</label><span class="url-icon" aria-hidden="true">↗</span>
           <input id="url" type="text" inputmode="url" placeholder="https://example.com" autocomplete="url" th:field="*{url}" th:attr="aria-invalid=${formError != null}" aria-describedby="scan-help">
-          <button type="submit">检查地址 <span aria-hidden="true">→</span></button>
+          <button type="submit">打开测试页 <span aria-hidden="true">→</span></button>
         </form>
-        <div class="scan-help" id="scan-help"><span aria-hidden="true">ⓘ</span> 仅检查你拥有权限的网页。当前阶段只校验地址，不会访问目标网页。</div>
+        <div class="scan-help" id="scan-help"><span aria-hidden="true">ⓘ</span> 仅检查你拥有权限的网页。当前仅允许打开预填的本地测试页；不会访问外部网站。</div>
 <div class="form-feedback" id="form-feedback" role="status" aria-live="polite" th:if="${formError != null or formNotice != null}" th:class="${formError != null} ? 'form-feedback has-error' : 'form-feedback has-notice'"><span th:text="${formError != null ? formError : formNotice}"></span></div>
       </section>
 
