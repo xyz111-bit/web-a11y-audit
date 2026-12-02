@@ -1,0 +1,11 @@
+# 本机 IDE 与 Codex 协作说明
+/.idea/vcs.xml
+/AGENTS.md
+
+# Maven 构建输出
+/target/
+
+# 本机日志和系统文件
+*.log
+.DS_Store
+Thumbs.db

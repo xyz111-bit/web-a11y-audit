@@ -28,12 +28,13 @@
 
       <section class="scan-card" aria-labelledby="scan-heading">
         <div class="scan-card-head"><div><div class="section-kicker">新建检测</div><h2 id="scan-heading">输入要检查的网页地址</h2></div><span class="step-badge"><span>01</span> SCAN</span></div>
-        <form class="scan-form" action="#" method="get" onsubmit="return false">
+        <form class="scan-form" th:action="@{/scan}" th:object="${scanForm}" method="post">
           <label class="sr-only" for="url">网页地址</label><span class="url-icon" aria-hidden="true">↗</span>
-          <input id="url" name="url" type="url" placeholder="https://example.com" autocomplete="url" aria-describedby="scan-help">
-          <button type="submit" title="扫描功能将在后续版本接入">开始检测 <span aria-hidden="true">→</span></button>
+          <input id="url" type="text" inputmode="url" placeholder="https://example.com" autocomplete="url" th:field="*{url}" th:attr="aria-invalid=${formError != null}" aria-describedby="scan-help">
+          <button type="submit">检查地址 <span aria-hidden="true">→</span></button>
         </form>
-        <div class="scan-help" id="scan-help"><span aria-hidden="true">ⓘ</span> 仅检查你拥有权限的网页。扫描引擎将在后续开发阶段接入。</div>
+        <div class="scan-help" id="scan-help"><span aria-hidden="true">ⓘ</span> 仅检查你拥有权限的网页。当前阶段只校验地址，不会访问目标网页。</div>
+<div class="form-feedback" id="form-feedback" role="status" aria-live="polite" th:if="${formError != null or formNotice != null}" th:class="${formError != null} ? 'form-feedback has-error' : 'form-feedback has-notice'"><span th:text="${formError != null ? formError : formNotice}"></span></div>
       </section>
 
       <section class="overview" aria-label="检测流程">
